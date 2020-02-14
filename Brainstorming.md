@@ -28,8 +28,8 @@
 * Las gafas tendrán un tamaño lo suficientemente cómodo para dejar operar al médico
 
 ### Software
-* Open GL :  
-* Coin 3D: 
+* Open GL  
+* Coin 3D 
 * Microsoft hololens	
 
 
