@@ -1,4 +1,4 @@
-# Augmented reality team.
+# Augmented reality Team
 
 
 ### Matteo Murcia, Laura Garcia, Laura Parada, Carol Moreno, Felipe Gutierrez
@@ -14,15 +14,15 @@ La realidad aumentada (RA) es el término que se usa para describir al conjunto 
 * El doctor podrá ver la sala de pacientes de manera general e identificar los pacientes críticos.
 * El doctor debe conocer la ubicación de los marcadores (targets) en la sala.
 * El dispositivo debe mostrar de forma rápida y eficaz los datos de cada paciente.
-* El dispositivo debe poder mostrar la información de todos los pacientes cuyos marcadores estén visibles para el doctor
+* El dispositivo debe poder mostrar la información de todos los pacientes cuyos marcadores estén visibles para el doctor.
 * El dispositivo podrá leer los marcadores en el menor tiempo posible.
 * Si el dispositivo que se emplea es un celular o una Tablet, es necesario diseñar una “base” que no interfiera en las actividades del doctor.
-* Se requiere comunicación en el menor tiempo posible entre el celular y los sensores
+* Se requiere comunicación en el menor tiempo posible entre el celular y los sensores.
 * Solo podrá utilizarse un dispositivo a la vez observar el estado de cada paciente.
 
 
 
-## software
+## Software
 * Unity 3d: Es una plataforma de desarrollo en tiempo real de unity, esta permite crear visualizaciones de VR (realidad virtual) y AR(realidad aumentada). (2)
 * Artoolkit: Es una biblioteca que permite la creación de aplicaciones de realidad aumentada, en las que se sobrepone imágenes virtuales al mundo real. (3)
 * Vuforia: Es un kit de desarrollo de software de realidad aumentada (SDK) para dispositivos móviles que permite la creación de aplicaciones de realidad aumentada4
