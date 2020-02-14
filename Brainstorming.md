@@ -83,7 +83,7 @@
 
 
 
-## Artículos:
+## Artículos
 1. mirracle: Augmented Reality in-situ visualization of human anatomy using a magic mirror https://ieeexplore-ieee-org.ezproxy.javeriana.edu.co/document/6180934 
 2. Mobile Augmented Reality Based on Invisible Marker https://ieeexplore-ieee-org.ezproxy.javeriana.edu.co/document/7836466
 3. Reproducing Material Appearance of Real Objects Using Mobile Augmented Reality https://ieeexplore-ieee-org.ezproxy.javeriana.edu.co/document/8699176 
