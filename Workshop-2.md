@@ -20,7 +20,63 @@ Es una plataforma de mensajería basada en MQTT diseñada para el movimiento bid
 ### Photoshop: 
 Es un editor de gráficos rasterizados desarrollado por Adobe Systems Incorporated. Usado principalmente para el retoque de fotografías y gráficos.
 ## Diseño y desarrollo.
-Como primera medida se decidió sobre qué target debía ser reflejado el modelo 3D, el target se desarrolló con el software Photoshop creando una imagen a blanco y negro, se hicieron pruebas con un target diferente con el uso de vuforia subiendo la imagen (target) a una base de datos en vuforia para posteriormente usar Unity y mostrar un dinosaurio, luego se hizo el target que creímos el adecuado para un hospital. Para diseñar el modelo 3D se tuvo en cuenta en un inicio desarrollarlo sobre herramientas como blender, revit, SketchUp, paint 3D, entre otras; finalmente, se optó por la herramienta de paint 3D debido a que este puede realizar los modelos en el formato  adecuado para exportarlo a unity 3D (.fbx), su interfaz es mucho más facil de manejar, es gratis y ademas se pueden utlizar modelos base y adaptarlos a el diseño requerido; para hacer el modelo 3D se utilizo un plantilla de paint 3D la cual se modifico para que esta encajara con el diseño previamente determinado. A continuacion se decidio el  metodo para recibir una trama de Json a traves de MQTT ¿?. debido  a que la trama aun no es enviada conforme las especificaciones dadas al scrum master, se realiza un envio artificial de MQTT para que el demo pueda ser probado; lo anterior se realizo utlizando la pagina web HiveMQ en la cual se pueden generar un mensaje de MQTT  a  traves del broker gratuito que ofrece la pagina. 
+Como primera medida se decidió sobre qué target debía ser reflejado el modelo 3D, el target se desarrolló con el software Photoshop creando una imagen a blanco y negro, se hicieron pruebas con un target diferente con el uso de vuforia subiendo la imagen (target) a una base de datos en vuforia para posteriormente usar Unity y mostrar un dinosaurio, luego se hizo el target que creímos el adecuado para un hospital. Para diseñar el modelo 3D se tuvo en cuenta en un inicio desarrollarlo sobre herramientas como blender, revit, SketchUp, paint 3D, entre otras; finalmente, se optó por la herramienta de paint 3D debido a que este puede realizar los modelos en el formato  adecuado para exportarlo a unity 3D (.fbx), su interfaz es mucho más facil de manejar, es gratis y ademas se pueden utlizar modelos base y adaptarlos a el diseño requerido; para hacer el modelo 3D se utilizo un plantilla de paint 3D la cual se modifico para que esta encajara con el diseño previamente determinado. A continuacion se decidio el  metodo para recibir una trama de Json a traves de MQTT, para establecer la conexión  entre el broker y unity3D se implemento la librería M2MQTT. Dentro de esta librería, se encuentra el proyecto M2Mqtt.sln que debe ser desplegado en Visual Studio Community para la configuración del .NET. Una vez realizado esto, se encuentra la biblioteca M2Mqtt.Net.dll la cual debe ser insertada en el proyecto de unity. Dentro del proyecto unity, se debe crear el archivo mqtt.cs en donde se encuentra el siguiente código:
+`using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using uPLibrary.Networking.M2Mqtt;
+using uPLibrary.Networking.M2Mqtt.Messages;
+using uPLibrary.Networking.M2Mqtt.Utility;
+using uPLibrary.Networking.M2Mqtt.Exceptions;
+using uPLibrary.Networking.M2Mqtt.Internal;
+
+public class NewBehaviourScript : MonoBehaviour{
+   //Aquí se declaran las variables de información de conección con el broker 
+   private MqttClient client;
+   public string brokerHostname = "broker.mqttdashboard.com";
+   public int brokerPort = 8000;
+   static string subTopic = "testtopic/AR";  //Variable que se encarga de escuchar 
+   private string msg;
+   TextMesh text;  
+    // Inicialización obtención de datos
+    void Start(){
+        if (brokerHostname != null ){
+            Debug.Log("connecting to " + brokerHostname + ":" + brokerPort);
+            Connect();
+            //Registrar el mensaje recibido
+            client.MqttMsgPublishReceived += client_MqttMsgPublishReceived;
+            byte[] qosLevels = { MqttMsgBase.QOS_LEVEL_AT_LEAST_ONCE };
+            client.Subscribe(new string[] {subTopic}, qosLevels);
+        }
+        text = gameObject.GetComponent("TextMesh") as TextMesh;
+    }
+    
+private void Connect(){
+        Debug.Log("about to connect on '" + brokerHostname + "'");
+        client = new MqttClient(brokerHostname);  //Crear instancia del cliente
+     //Guid representa un identificador único global es decir el identificador del suscriptor
+    string clientId = System.Guid.NewGuid().ToString();  
+        try{
+              client.Connect(clientId);
+        } catch (Exception e){
+            Debug.LogError("Connection error: " + e);
+        }
+    }
+//Se publica en consola el mensaje que se está recibiendo del suscriptor
+void client_MqttMsgPublishReceived(object sender, MqttMsgPublishEventArgs e){
+        msg = System.Text.Encoding.UTF8.GetString(e.Message);
+        Debug.Log("Received message from " + e.Topic + " : " + msg);
+    }
+    // La actualización se llama una vez por trama
+    void Update(){
+        Debug.Log("update");
+        text.text = msg;
+    }
+}
+`
+
+Debido  a que la trama aun no es enviada conforme las especificaciones dadas al scrum master, se realiza un envio artificial de MQTT para que el demo pueda ser probado; lo anterior se realizo utlizando la pagina web HiveMQ en la cual se pueden generar un mensaje de MQTT  a  traves del broker gratuito que ofrece la pagina. 
 Finalmente, se ensamblo el target, modelo 3D y la recepción de datos en unity 3D, para esto se ubico el modelo 3D, se ubicaron dos GameObject de tipo Text sobre este, para cada Text se creó un script en C# utilizando la función PlayerPrefs, que permite realizar cambiar cada vez que el jugador interactúe con la interfaz, estos scripts reciben los datos y los muestran en el texto, para eso es necesario relacionar cada script con un GameObject Text, esta relación se realiza creando un Text(script) y se relaciona como componente del objeto Text. 
 Luego de tener el modelo con los textos y que estos cambien de forma dinámica se procede a ubicar el target en la parte inferior del modelo, para que este funcione es necesario poner el modelo con todos los componentes dentro del ImageTarget.
 
