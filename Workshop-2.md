@@ -1,5 +1,5 @@
 # Workshop 2 realidad aumentada.
-### Carol Moreno, Laura Parada, Laura Garcia, Matteo Murcia, Felipe Guitierrez
+### Carol Moreno, Laura Parada, Laura Garcia, Matteo Murcia, Felipe Gutierrez
 
 ## Resumen.
 
