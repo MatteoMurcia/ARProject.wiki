@@ -34,7 +34,7 @@ using uPLibrary.Networking.M2Mqtt.Exceptions;
 using uPLibrary.Networking.M2Mqtt.Internal;
 
 public class NewBehaviourScript : MonoBehaviour{
-   //Aquí se declaran las variables de información de conección con el broker 
+   //Aquí se declaran las variables de información de conexión con el broker 
    private MqttClient client;
    public string brokerHostname = "broker.mqttdashboard.com";
    public int brokerPort = 8000;
