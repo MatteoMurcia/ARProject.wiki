@@ -1,4 +1,6 @@
 # WorkShop 3
+
+Carol Moreno , Laura Parada, Laura Garcia, Matteo Murcia, Felipe Gutierrez
 ## Introducción
 
 El objetivo de este workshop fue integrar los modulos de EoT, AIoT y AR, los cuales fueron desarrollados previamente de manera individual. Para este Workshop el modulo de EoT leyo un SG y datos de pulsacion, estos datos fueron enviados a el modulo de AIoT el cual los procesa y devuelve estos datos procesados a EoT con una enfermedad y una probabilidad, despues de esto EoT envia al modulo de AR los datos de probabilidad, enfermedad y pulsos por minuto, el modulo de AR recibe un json con la informacion, la procesa  y la muestra en un diseño 3D el cual es desplegado sobre un target.
