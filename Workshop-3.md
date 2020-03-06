@@ -134,3 +134,5 @@ Representación de datos actualizados en el modelo AR
 
 ![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-06%20at%2011.23.58%20AM.jpeg)
 
+Demostración de dimensiones 3D
+
