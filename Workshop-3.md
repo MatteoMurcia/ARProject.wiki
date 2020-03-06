@@ -113,3 +113,11 @@ Cuando empieza la aplicación este se conecta al broker del MQTT utilizando la f
 Se realizaron varias pruebas, iniciando con el desarrollo del target montando uno aleatorio y subiendolo a una base de datos en vuforia para realizar la prueba en unity y montar un apk de prueba que mostraba una imagen en 3D. Así se verificó el funcionamiento de un aplicación el realidad aumentada. 
 
 Posteriormente se hicieron pruebas en HiveMQ para recibir un json y mandar la información por MQTT que luego se muestra en la aplicación de realidad aumentada para ya ser reemplazado en el modelo 3D y mostrado en la aplicación.  
+
+![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-06%20at%2011.08.11%20AM.jpeg)
+
+![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-06%20at%2011.05.25%20AM.jpeg)
+
+![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-06%20at%2011.06.35%20AM%20(1).jpeg)
+
+![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-06%20at%2011.06.35%20AM.jpeg)
