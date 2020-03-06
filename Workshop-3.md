@@ -121,7 +121,7 @@ Representación del modelo 3D en Unity
 Representación de los mensajes publicados desde el Broker de MQTT
 
 ![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-06%20at%2011.06.35%20AM%20(1).jpeg)
-Representación de proyección de datos iniciales en el modelo de AR
+Representación de proyección de datos iniciales en el modelo AR
 
 ![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-06%20at%2011.06.35%20AM.jpeg)
 Representación de datos actualizados en el modelo AR
