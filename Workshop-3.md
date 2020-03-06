@@ -1,5 +1,5 @@
 # WorkShop 3
-## Introduccion
+## Introducción
 
 El objetivo de este workshop fue integrar los modulos de EoT, AIoT y AR, los cuales fueron desarrollados previamente de manera individual. Para este Workshop el modulo de EoT leyo un SG y datos de pulsacion, estos datos fueron enviados a el modulo de AIoT el cual los procesa y devuelve estos datos procesados a EoT con una enfermedad y una probabilidad, despues de esto EoT envia al modulo de AR los datos de probabilidad, enfermedad y pulsos por minuto, el modulo de AR recibe un json con la informacion, la procesa  y la muestra en un diseño 3D el cual es desplegado sobre un target.
 
@@ -115,9 +115,13 @@ Se realizaron varias pruebas, iniciando con el desarrollo del target montando un
 Posteriormente se hicieron pruebas en HiveMQ para recibir un json y mandar la información por MQTT que luego se muestra en la aplicación de realidad aumentada para ya ser reemplazado en el modelo 3D y mostrado en la aplicación.  
 
 ![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-06%20at%2011.08.11%20AM.jpeg)
+Representación del modelo 3D en Unity
 
 ![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-06%20at%2011.05.25%20AM.jpeg)
+Representación de los mensajes publicados desde el Broker de MQTT
 
 ![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-06%20at%2011.06.35%20AM%20(1).jpeg)
+Representación de proyección de datos iniciales en el modelo de AR
 
 ![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-06%20at%2011.06.35%20AM.jpeg)
+Representación de datos actualizados en el modelo AR
