@@ -3,7 +3,7 @@
 Carol Moreno , Laura Parada, Laura Garcia, Matteo Murcia, Felipe Gutierrez
 ## Introducción
 
-El objetivo de este workshop fue integrar los modulos de EoT, AIoT y AR, los cuales fueron desarrollados previamente de manera individual. Para este Workshop el modulo de EoT leyo un SG y datos de pulsacion, estos datos fueron enviados a el modulo de AIoT el cual los procesa y devuelve estos datos procesados a EoT con una enfermedad y una probabilidad, despues de esto EoT envia al modulo de AR los datos de probabilidad, enfermedad y pulsos por minuto, el modulo de AR recibe un json con la informacion, la procesa  y la muestra en un diseño 3D el cual es desplegado sobre un target.
+El objetivo de este workshop fue integrar los módulos de EoT, AIoT y AR, los cuales fueron desarrollados previamente de manera individual. Para este Workshop el modulo de EoT leyo un SG y datos de pulsación, estos datos fueron enviados a el modulo de AIoT el cual los procesa y devuelve estos datos procesados a EoT con una enfermedad y una probabilidad, después de esto EoT envía al modulo de AR los datos de probabilidad, enfermedad y pulsos por minuto, el modulo de AR recibe un json con la información, la procesa  y la muestra en un diseño 3D el cual es desplegado sobre un target.
 
 ## Diagrama de Bloques
 
@@ -108,13 +108,13 @@ public class Info
 }
 </code></pre>
 
-Cuando empieza la aplicación este se conecta al broker del MQTT utilizando la función connect(), luego se subscribe al tópico y se buscan los 3 TextMesh donde se mostrara la información entrante, luego utilizando la función client_MqttMsgPublishReceived leemos el mensaje recibido en la subscripcion del MQTT el cual esta en formato json, se lee el json utilizando JsonUtility y la clase Info, luego los 3 campos se guardan en 3 variables las cuales son utilizadas luego en la función update para cambiar la información en los 3 TextMesh.
+Cuando empieza la aplicación este se conecta al broker del MQTT utilizando la función connect(), luego se subscribe al tópico y se buscan los 3 TextMesh donde se mostrara la información entrante, luego utilizando la función client_MqttMsgPublishReceived leemos el mensaje recibido en la suscripcion del MQTT el cual esta en formato json, se lee el json utilizando JsonUtility y la clase Info, luego los 3 campos se guardan en 3 variables las cuales son utilizadas luego en la función update para cambiar la información en los 3 TextMesh.
 
 ## Configuración experimental y resultados de validación
 
-Se realizaron varias pruebas, iniciando con el desarrollo del target montando uno aleatorio y subiendolo a una base de datos en vuforia para realizar la prueba en unity y montar un apk de prueba que mostraba una imagen en 3D. Así se verificó el funcionamiento de un aplicación el realidad aumentada. 
+Se realizaron varias pruebas, iniciando con el desarrollo del target montando uno aleatorio y subiéndolo a una base de datos en vuforia para realizar la prueba en Unity y montar un APK de prueba que mostraba una imagen en 3D. Así se verificó el funcionamiento de un aplicación el realidad aumentada. 
 
-Posteriormente se hicieron pruebas en HiveMQ para recibir un json y mandar la información por MQTT que luego se muestra en la aplicación de realidad aumentada para ya ser reemplazado en el modelo 3D y mostrado en la aplicación.  
+Posteriormente se hicieron pruebas en HiveMQ para recibir un json y mandar la información por MQTT que posteriormente se muestra en la aplicación de realidad aumentada para ser reemplazado en el modelo 3D y mostrado en la aplicación.  
 
 ![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-06%20at%2011.08.11%20AM.jpeg)
 
