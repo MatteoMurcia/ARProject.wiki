@@ -7,7 +7,7 @@ El objetivo de este workshop fue integrar los módulos de EoT, AIoT y AR, los cu
 
 ## Diagrama de Bloques
 
-![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-05%20at%2010.13.43%20PM.jpeg)
+![](https://github.com/MatteoMurcia/ARProject/blob/master/diagrama%20de%20bloques%202.jpeg)
 
 Este diagrama se realizó para el  módulo de AR , para esto se describió el proceso de funcionamiento del módulo desde el momento en el que se recibe el mensaje a través de un MQTT, como se maneja el MQTT a través de un client suscription el cual se programó utilizando el lenguaje C#, después de esto pasa a un script, en este script se toman los datos recibidos y se ubican en un texto 3D, después, el texto 3D es reflejado en el modelo 3D el cual se despliega sobre un target, después de relacionado lo anterior, se descarga vuforia y se corre el APK sobre el celular el cual utiliza su cámara y su pantalla para mostrar el modelo 3D sobre el target físico. Se puede observar ya en el celular 3 datos que cambian según el estado del paciente, estos son: Enfermedad, Probabilidad y pulso.
 
@@ -145,4 +145,3 @@ Representación de datos actualizados en el modelo AR
 ![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-06%20at%2011.23.58%20AM.jpeg)
 
 Demostración de dimensiones 3D
-
