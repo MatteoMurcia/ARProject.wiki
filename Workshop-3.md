@@ -43,13 +43,15 @@ public class NewBehaviourScript : MonoBehaviour
 {
     //Informacion para poder conectarce al Mqtt broker y variables necesarias.
 
-    private MqttClient client;
-    public string brokerHostname = "broker.mqttdashboard.com";
-    public int brokerPort = 8000;
-    static string subTopic = "testtopic/AR";
+    private MqttClient client; // definicion de cliente mqtt
+    public string brokerHostname = "broker.mqttdashboard.com"; //nombre del broker
+    public int brokerPort = 8000; // puerto utilizado
+    static string subTopic = "testtopic/AR"; // topico al que se subscribira
+    // variables para guardar la informacion de los mesajes con sus valores predeterminados. 
     private string msg = "Pulso: 75";
     private string enferm = "Enfermedad: sano";
     private string proba = "Probabilidad: 50";
+    // variables para poder vincular los TextMesh y poderles cambiar el texto.
     TextMesh enf;
     TextMesh prob;
     TextMesh text;
@@ -72,7 +74,7 @@ public class NewBehaviourScript : MonoBehaviour
         text = GameObject.Find("Text")
                          .GetComponent("TextMesh") as TextMesh;
     }
-private void Connect()  // funcion para conectarse al broker
+private void Connect()  // funcion para conectarse al broker usado cuando se inicia el programa
     {
         Debug.Log("about to connect on '" + brokerHostname + "'");
         client = new MqttClient(brokerHostname); //cliente Mqtt
@@ -85,8 +87,9 @@ private void Connect()  // funcion para conectarse al broker
         {
             Debug.LogError("Connection error: " + e);
         }
-    }    
-void client_MqttMsgPublishReceived(object sender, MqttMsgPublishEventArgs e) // funcion que recibe los mensajes
+    }   
+// funcion que recibe los mensajes definido cuando inicial el programa para que siempre este funcionando 
+void client_MqttMsgPublishReceived(object sender, MqttMsgPublishEventArgs e) 
     {
         string json = System.Text.Encoding.UTF8.GetString(e.Message); // recepcion de json en el mensaje
         Debug.Log("Received message from " + e.Topic + " : " + json);
@@ -97,6 +100,7 @@ void client_MqttMsgPublishReceived(object sender, MqttMsgPublishEventArgs e) // 
         proba = "Probabilidad: "+info.probabilidad.ToString();
     }
     // Update is called once per frame
+// usada para que cuando haya un cambio en la informacion se actualize el los textos.
     void Update()
     {
         Debug.Log("update");
