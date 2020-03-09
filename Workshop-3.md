@@ -38,8 +38,11 @@ using uPLibrary.Networking.M2Mqtt.Messages;
 using uPLibrary.Networking.M2Mqtt.Utility;
 using uPLibrary.Networking.M2Mqtt.Exceptions;
 using uPLibrary.Networking.M2Mqtt.Internal;
+
 public class NewBehaviourScript : MonoBehaviour
 {
+    //Informacion para poder conectarce al Mqtt broker y variables necesarias.
+
     private MqttClient client;
     public string brokerHostname = "broker.mqttdashboard.com";
     public int brokerPort = 8000;
@@ -53,14 +56,15 @@ public class NewBehaviourScript : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        if (brokerHostname != null )
+        if (brokerHostname != null ) //revisa si existe una coneccion al broker y procede a conectarce.
         {
             Debug.Log("connecting to " + brokerHostname + ":" + brokerPort);
-            Connect();
-            client.MqttMsgPublishReceived += client_MqttMsgPublishReceived;
-            byte[] qosLevels = { MqttMsgBase.QOS_LEVEL_AT_LEAST_ONCE };
-            client.Subscribe(new string[] {subTopic}, qosLevels);
+            Connect(); // conecion con el broker
+            client.MqttMsgPublishReceived += client_MqttMsgPublishReceived; // recepcion de mesajes publicados
+            byte[] qosLevels = { MqttMsgBase.QOS_LEVEL_AT_LEAST_ONCE }; // nivel de qos
+            client.Subscribe(new string[] {subTopic}, qosLevels); // subscripcion al topico
         }
+        // encontrar los TextFrames que se utilizaran.
         enf = GameObject.Find("Enf")
                          .GetComponent("TextMesh") as TextMesh;
         prob = GameObject.Find("Prob")
@@ -68,26 +72,27 @@ public class NewBehaviourScript : MonoBehaviour
         text = GameObject.Find("Text")
                          .GetComponent("TextMesh") as TextMesh;
     }
-private void Connect()
+private void Connect()  // funcion para conectarse al broker
     {
         Debug.Log("about to connect on '" + brokerHostname + "'");
-        client = new MqttClient(brokerHostname);
-        string clientId = System.Guid.NewGuid().ToString();
+        client = new MqttClient(brokerHostname); //cliente Mqtt
+        string clientId = System.Guid.NewGuid().ToString(); // cliente Mqtt
         try
         {
-            client.Connect(clientId);
+            client.Connect(clientId); //conectarce con el id 
         }
         catch (Exception e)
         {
             Debug.LogError("Connection error: " + e);
         }
     }    
-void client_MqttMsgPublishReceived(object sender, MqttMsgPublishEventArgs e)
+void client_MqttMsgPublishReceived(object sender, MqttMsgPublishEventArgs e) // funcion que recibe los mensajes
     {
-        string json = System.Text.Encoding.UTF8.GetString(e.Message);
+        string json = System.Text.Encoding.UTF8.GetString(e.Message); // recepcion de json en el mensaje
         Debug.Log("Received message from " + e.Topic + " : " + json);
-        Info info = JsonUtility.FromJson<Info>(json);
-        msg = "Pulso: "+info.mensage.ToString();
+        Info info = JsonUtility.FromJson<Info>(json); //convertimos el json en una classe para recibir la informacion
+        // guardar la informacion obtenida del json en variables para poderlas mostrar en los TextMesh
+        msg = "Pulso: "+info.mensage.ToString(); 
         enferm = "Enfermedad: "+info.enfermedad;
         proba = "Probabilidad: "+info.probabilidad.ToString();
     }
@@ -95,12 +100,13 @@ void client_MqttMsgPublishReceived(object sender, MqttMsgPublishEventArgs e)
     void Update()
     {
         Debug.Log("update");
+        // cambiar texto de los TextMesh
         text.text = msg;
         enf.text = enferm;
         prob.text = proba;
     }
 }
-public class Info
+public class Info   //classe utilizada para obtener los datos dentro del json
 {
     public string enfermedad;
     public int probabilidad;
