@@ -47,13 +47,13 @@ using uPLibrary.Networking.M2Mqtt.Internal;
 
 public class NewBehaviourScript : MonoBehaviour
 {
-    //Informacion para poder conectarce al Mqtt broker y variables necesarias.
+    //Información para poder conectarse al Mqtt broker y variables necesarias.
 
     private MqttClient client; // definicion de cliente mqtt
     public string brokerHostname = "broker.mqttdashboard.com"; //nombre del broker
     public int brokerPort = 8000; // puerto utilizado
     static string subTopic = "testtopic/AR"; // topico al que se subscribira
-    // variables para guardar la informacion de los mesajes con sus valores predeterminados. 
+    // variables para guardar la información de los mensajes con sus valores predeterminados. 
     private string msg = "Pulso: 75";
     private string enferm = "Enfermedad: sano";
     private string proba = "Probabilidad: 50";
@@ -80,33 +80,33 @@ public class NewBehaviourScript : MonoBehaviour
         text = GameObject.Find("Text")
                          .GetComponent("TextMesh") as TextMesh;
     }
-private void Connect()  // funcion para conectarse al broker usado cuando se inicia el programa
+private void Connect()  // función para conectarse al broker usado cuando se inicia el programa
     {
         Debug.Log("about to connect on '" + brokerHostname + "'");
         client = new MqttClient(brokerHostname); //cliente Mqtt
         string clientId = System.Guid.NewGuid().ToString(); // cliente Mqtt
         try
         {
-            client.Connect(clientId); //conectarce con el id 
+            client.Connect(clientId); //conectarse con el id 
         }
         catch (Exception e)
         {
             Debug.LogError("Connection error: " + e);
         }
     }   
-// funcion que recibe los mensajes definido cuando inicial el programa para que siempre este funcionando 
+// función que recibe los mensajes definido cuando inicial el programa para que siempre este funcionando 
 void client_MqttMsgPublishReceived(object sender, MqttMsgPublishEventArgs e) 
     {
         string json = System.Text.Encoding.UTF8.GetString(e.Message); // recepcion de json en el mensaje
         Debug.Log("Received message from " + e.Topic + " : " + json);
         Info info = JsonUtility.FromJson<Info>(json); //convertimos el json en una classe para recibir la informacion
-        // guardar la informacion obtenida del json en variables para poderlas mostrar en los TextMesh
+        // guardar la información obtenida del json en variables para poderlas mostrar en los TextMesh
         msg = "Pulso: "+info.mensage.ToString(); 
         enferm = "Enfermedad: "+info.enfermedad;
         proba = "Probabilidad: "+info.probabilidad.ToString();
     }
     // Update is called once per frame
-// usada para que cuando haya un cambio en la informacion se actualize el los textos.
+// usada para que cuando haya un cambio en la información se actualize el los textos.
     void Update()
     {
         Debug.Log("update");
@@ -116,7 +116,7 @@ void client_MqttMsgPublishReceived(object sender, MqttMsgPublishEventArgs e)
         prob.text = proba;
     }
 }
-public class Info   //classe utilizada para obtener los datos dentro del json
+public class Info   //clase utilizada para obtener los datos dentro del json
 {
     public string enfermedad;
     public int probabilidad;
