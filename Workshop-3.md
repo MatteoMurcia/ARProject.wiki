@@ -118,7 +118,7 @@ public class Info   //classe utilizada para obtener los datos dentro del json
 }
 </code></pre>
 
-Cuando empieza la aplicación este se conecta al broker del MQTT utilizando la función connect(), luego se subscribe al tópico y se buscan los 3 TextMesh donde se mostrara la información entrante, luego utilizando la función client_MqttMsgPublishReceived leemos el mensaje recibido en la suscripcion del MQTT el cual esta en formato json, se lee el json utilizando JsonUtility y la clase Info, luego los 3 campos se guardan en 3 variables las cuales son utilizadas luego en la función update para cambiar la información en los 3 TextMesh.
+Cuando empieza la aplicación este se conecta al broker del MQTT utilizando la función connect(), luego se subscribe al tópico y se buscan los 3 TextMesh donde se mostrara la información entrante, en seguida,  utilizando la función client_MqttMsgPublishReceived leemos el mensaje recibido en la suscripcion del MQTT el cual esta en formato json, se lee el json utilizando JsonUtility y la clase Info, despues los 3 campos se guardan en 3 variables las cuales son utilizadas luego en la función update para cambiar la información en los 3 TextMesh.
 
 ## Configuración experimental y resultados de validación
 
