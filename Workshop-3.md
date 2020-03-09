@@ -9,7 +9,7 @@ El objetivo de este workshop fue integrar los módulos de EoT, AIoT y AR, los cu
 
 ![Diagrama de bloques general](https://github.com/MatteoMurcia/ARProject/blob/master/Diagrama%20de%20bloques%20general.png)
 
-Este diagrama describe el proceso de funcionamiento del desarrollo del workshop 3. Inicialmente el modulo ECG AD8232 (sensor) toma la informacion del ESG la cual, se procesa en el arduino y se envia a la raspberry, la rasppbery le envia a el bloque de Inteligencia Artificial para que puedan predecir la posibles enfermedades, el bloque de inteligencia artificial devuelve un JSON con la enfermedad y la probabilidad de que el paciente la sufra, en la raspberry se complementa la informacion con los pulsos por minuto de la persona y se envia un Json con los 3 datos a el bloke de Realidad Aumentada el cual al recibirlos los muestra en un modelo 3D en un celular, todos los Json se envian a través de un broker MQTT en la nube.
+Este diagrama describe el proceso de funcionamiento del desarrollo del workshop 3. Inicialmente el modulo ECG AD8232 (sensor) toma la información del ESG la cual, se procesa en el arduino y se envia a la raspberry, la rasppbery le envia a el bloque de Inteligencia Artificial para que puedan predecir la posibles enfermedades, el bloque de inteligencia artificial devuelve un JSON con la enfermedad y la probabilidad de que el paciente la sufra, en la raspberry se complementa la información con los pulsos por minuto de la persona y se envia un Json con los 3 datos a el bloque de Realidad Aumentada el cual al recibirlos los muestra en un modelo 3D en un celular, todos los Json se envian a través de un broker MQTT en la nube.
 
 ## Diagrama de Bloques
 
