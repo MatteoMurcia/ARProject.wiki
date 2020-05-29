@@ -318,23 +318,25 @@ Cuando se ejecuta la aplicación, éste se conecta al broker del MQTT utilizando
 Se realizaron varias pruebas, iniciando con el diseño y la implementación del target montando uno aleatorio y subiéndose a una base de datos en vuforia para realizar la prueba en Unity y montar un APK de prueba que mostraba una imagen en 3D (Ilustración 1). Así se verificó el funcionamiento de un aplicación el realidad aumentada. 
 
 ![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-06%20at%2011.08.11%20AM.jpeg)
-![Ilustración 1. Representación del modelo 3D en Unity](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-06%20at%2011.08.11%20AM.jpeg)
 
+_**Ilustracion 1,** Representación del modelo 3D en Unity_
 
-Representación del modelo 3D en Unity
+Posteriormente se hicieron pruebas en HiveMQ (Ilustración 2)para recibir un json y mandar la información por MQTT que posteriormente se muestra en la aplicación de realidad aumentada para ser reemplazado en el modelo 3D y mostrado en la aplicación.
 
 ![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-06%20at%2011.05.25%20AM.jpeg)
+_**Ilustracion 2,** Representación de los mensajes publicados desde el Broker de MQTT_
 
-Representación de los mensajes publicados desde el Broker de MQTT
+Finalmente con un teléfono móvil demostramos su funcionalidad y la manera en cómo se debe visualizar el modelo (Ilustración 3), exposición de los datos que se quieren mostrar y la posibilidad de actualizarse(Ilustración 4) y finalmente sus dimensiones (Ilustración 5).
 
 ![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-06%20at%2011.25.41%20AM.jpeg)
-
-Representación de proyección de datos iniciales en el modelo AR
+_**Ilustracion 3,**  Representación de proyección de datos iniciales en el modelo AR para el paciente número 1_
 
 ![](https://github.com/LauraGarcia7/Imagenes-Software/blob/master/WhatsApp%20Image%202020-03-06%20at%2011.23.58%20AM%20(1).jpeg)
-
-Representación de datos actualizados en el modelo AR
+_**Ilustracion 4,** Representación de datos actualizados en el modelo AR_
 
 ![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-06%20at%2011.23.58%20AM.jpeg)
+_**Ilustracion 5,** Demostración de dimensiones 3D_
 
-Demostración de dimensiones 3D
+Se realiza el mismo procedimiento seguido para el target del paciente número 1. Se requiere de un fondo color negro (Ilustración 6) y se actualizan los datos del paciente número 2.
+![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-06%20at%2011.23.58%20AM.jpeg)
+_**Ilustracion 6,** Representación de proyección de datos iniciales en el modelo AR para el paciente número 2_
