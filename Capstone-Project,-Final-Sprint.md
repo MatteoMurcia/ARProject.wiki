@@ -4,6 +4,7 @@ Carol Moreno , Laura Parada, Laura Garcia, Matteo Murcia, Felipe Gutierrez
 ## Introducción
 
 El siguiente documento contiene la toda información y los pasos realizados durante el desarrollo del capstone project, este consiste en elaborar un sistema de priorización de pacientes en pisos de hospitalización de cardiología basado en el paradigma de Computación en el borde. Este proyecto tiene 3 pilares, estos son EoT (Edge of Things), AI (Inteligencia artificial) y AR (Realidad aumentada), estos fueron desarrollados de manera paralela, para luego realizar la unificación de todos los módulos del proyecto. 
+
 Para eso el módulo de EoT leyó un SG y datos de pulsación, estos datos fueron enviados a el módulo de AI el cual los procesa y devuelve estos datos procesados a EoT con una enfermedad y una probabilidad, después de esto EoT envía al módulo de AR los datos de probabilidad, enfermedad y pulsos por minuto, el módulo de AR recibe un json con la información, la procesa y la muestra en el diseño 3D el cual es desplegado sobre un target específico según el paciente.
 
 
@@ -33,11 +34,15 @@ Para el desarrollo de la solución particular se definieron los siguientes crite
 ![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-05%20at%209.41.59%20PM.jpeg)
 
 Se dividió el diagrama de flujo en tres partes: Raspberry, broker y unity3D. Cómo primera instancia, se tuvo en cuenta los datos que la raspberry recibe de un pre-procesamiento con inteligencia artificial en el control de la enfermedad, es decir, probabilidad, pulsos y enfermedad relacionada. Dichos datos deben ser procesados en la misma y posteriormente enviados al broker HiveMQ. Para establecer la conexión entre el sensor y el broker, la raspberry debe enviar una publicación con los datos (en formato json) obtenidos por medio del protocolo TCP/IP por el puerto 1883. Si la conexión es aceptada, se procede a guardar cada dato en tópicos, sino, debe nuevamente enviar la solicitud de conexión.
+
 Cuando la conexión a sido establecida con el broker, es necesario vincular o suscribir el dispositivo que se va a implementar para la visualización de los datos, en esta ocasión se vincula Unity 3D. En esta herramienta, se ejecutan las funciones establecidas en el script: suscripción, publicación y un método para enviar y actualizar los datos a la vista de unity3D.
 
 
 
 ## Documentación de código generado
+
+### Paciente #1
+
 <pre><code> using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -47,83 +52,262 @@ using uPLibrary.Networking.M2Mqtt.Messages;
 using uPLibrary.Networking.M2Mqtt.Utility;
 using uPLibrary.Networking.M2Mqtt.Exceptions;
 using uPLibrary.Networking.M2Mqtt.Internal;
+using Newtonsoft.Json;
+
 
 public class NewBehaviourScript : MonoBehaviour
 {
-    //Información para poder conectarse al Mqtt broker y variables necesarias.
-
-    private MqttClient client; // definicion de cliente mqtt
-    public string brokerHostname = "broker.mqttdashboard.com"; //nombre del broker
-    public int brokerPort = 8000; // puerto utilizado
-    static string subTopic = "testtopic/AR"; // topico al que se subscribira
-    // variables para guardar la información de los mensajes con sus valores predeterminados. 
+    private MqttClient client;
+    public string brokerHostname = "broker.mqttdashboard.com";
+    public int brokerPort = 1883;
+    static string subTopic = "testtopic/AR/1";
     private string msg = "Pulso: 75";
     private string enferm = "Enfermedad: sano";
     private string proba = "Probabilidad: 50";
-    // variables para poder vincular los TextMesh y poderles cambiar el texto.
+    private string anterior1 = "NA";
+    private string anterior2 = "NA";
     TextMesh enf;
     TextMesh prob;
     TextMesh text;
+    TextMesh Ant1;
+    TextMesh Ant2;
     // Start is called before the first frame update
     void Start()
     {
-        if (brokerHostname != null ) //revisa si existe una coneccion al broker y procede a conectarce.
+        if (brokerHostname != null )
         {
             Debug.Log("connecting to " + brokerHostname + ":" + brokerPort);
-            Connect(); // conecion con el broker
-            client.MqttMsgPublishReceived += client_MqttMsgPublishReceived; // recepcion de mesajes publicados
-            byte[] qosLevels = { MqttMsgBase.QOS_LEVEL_AT_LEAST_ONCE }; // nivel de qos
-            client.Subscribe(new string[] {subTopic}, qosLevels); // subscripcion al topico
+            Connect();
+            client.MqttMsgPublishReceived += client_MqttMsgPublishReceived;
+            byte[] qosLevels = { MqttMsgBase.QOS_LEVEL_AT_LEAST_ONCE };
+            client.Subscribe(new string[] {subTopic}, qosLevels);
         }
-        // encontrar los TextFrames que se utilizaran.
         enf = GameObject.Find("Enf")
                          .GetComponent("TextMesh") as TextMesh;
         prob = GameObject.Find("Prob")
                          .GetComponent("TextMesh") as TextMesh;
         text = GameObject.Find("Text")
                          .GetComponent("TextMesh") as TextMesh;
+        Ant1 = GameObject.Find("Ant1")
+                         .GetComponent("TextMesh") as TextMesh;
+        Ant2 = GameObject.Find("Ant2")
+                         .GetComponent("TextMesh") as TextMesh;
     }
-private void Connect()  // función para conectarse al broker usado cuando se inicia el programa
+    
+private void Connect()
     {
         Debug.Log("about to connect on '" + brokerHostname + "'");
-        client = new MqttClient(brokerHostname); //cliente Mqtt
-        string clientId = System.Guid.NewGuid().ToString(); // cliente Mqtt
+        client = new MqttClient(brokerHostname);
+        string clientId = System.Guid.NewGuid().ToString();
         try
         {
-            client.Connect(clientId); //conectarse con el id 
+            client.Connect(clientId);
         }
         catch (Exception e)
         {
             Debug.LogError("Connection error: " + e);
         }
-    }   
-// función que recibe los mensajes definido cuando inicial el programa para que siempre este funcionando 
-void client_MqttMsgPublishReceived(object sender, MqttMsgPublishEventArgs e) 
-    {
-        string json = System.Text.Encoding.UTF8.GetString(e.Message); // recepcion de json en el mensaje
-        Debug.Log("Received message from " + e.Topic + " : " + json);
-        Info info = JsonUtility.FromJson<Info>(json); //convertimos el json en una classe para recibir la informacion
-        // guardar la información obtenida del json en variables para poderlas mostrar en los TextMesh
-        msg = "Pulso: "+info.mensage.ToString(); 
-        enferm = "Enfermedad: "+info.enfermedad;
-        proba = "Probabilidad: "+info.probabilidad.ToString();
     }
+    
+void client_MqttMsgPublishReceived(object sender, MqttMsgPublishEventArgs e)
+    {
+        string json = System.Text.Encoding.UTF8.GetString(e.Message);
+        Debug.Log("Received message from " + e.Topic + " : " + json);
+
+        List<Info> info = JsonConvert.DeserializeObject<List<Info>>(json);
+
+
+        msg = "Pulso: "+info[0].mensage;
+        enferm = "Enfermedad: "+info[0].enfermedad;
+        proba = "Probabilidad: "+info[0].probabilidad;
+        anterior1 = "P:"+info[1].mensage+" E: "+info[1].enfermedad+" Pr: "+info[1].probabilidad;
+        anterior2 = "P:"+info[2].mensage+" E: "+info[2].enfermedad + " Pr: "+info[2].probabilidad;
+    }
+
+
+
     // Update is called once per frame
-// usada para que cuando haya un cambio en la información se actualize el los textos.
     void Update()
     {
         Debug.Log("update");
-        // cambiar texto de los TextMesh
+
         text.text = msg;
         enf.text = enferm;
         prob.text = proba;
+        Ant1.text = anterior1;
+        Ant2.text = anterior2;
     }
 }
-public class Info   //clase utilizada para obtener los datos dentro del json
+
+public class Info
 {
     public string enfermedad;
-    public int probabilidad;
-    public int mensage;
+    public string probabilidad;
+    public string mensage;
+}
+
+public static class JsonHelper
+{
+    public static T[] FromJson<T>(string json)
+    {
+        Wrapper<T> wrapper = JsonUtility.FromJson<Wrapper<T>>(json);
+        return wrapper.Items;
+    }
+
+    public static string ToJson<T>(T[] array)
+    {
+        Wrapper<T> wrapper = new Wrapper<T>();
+        wrapper.Items = array;
+        return JsonUtility.ToJson(wrapper);
+    }
+
+    public static string ToJson<T>(T[] array, bool prettyPrint)
+    {
+        Wrapper<T> wrapper = new Wrapper<T>();
+        wrapper.Items = array;
+        return JsonUtility.ToJson(wrapper, prettyPrint);
+    }
+
+    [Serializable]
+    private class Wrapper<T>
+    {
+        public T[] Items;
+    }
+}
+</code></pre>
+
+### Paciente #2
+
+<pre><code> ﻿using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using uPLibrary.Networking.M2Mqtt;
+using uPLibrary.Networking.M2Mqtt.Messages;
+using uPLibrary.Networking.M2Mqtt.Utility;
+using uPLibrary.Networking.M2Mqtt.Exceptions;
+using uPLibrary.Networking.M2Mqtt.Internal;
+using Newtonsoft.Json;
+
+
+public class NewBehaviourScript : MonoBehaviour
+{
+    private MqttClient client;
+    public string brokerHostname = "broker.mqttdashboard.com";
+    public int brokerPort = 1883;
+    static string subTopic = "testtopic/AR/1";
+    private string msg = "Pulso: 75";
+    private string enferm = "Enfermedad: sano";
+    private string proba = "Probabilidad: 50";
+    private string anterior1 = "NA";
+    private string anterior2 = "NA";
+    TextMesh enf;
+    TextMesh prob;
+    TextMesh text;
+    TextMesh Ant1;
+    TextMesh Ant2;
+    // Start is called before the first frame update
+    void Start()
+    {
+        if (brokerHostname != null )
+        {
+            Debug.Log("connecting to " + brokerHostname + ":" + brokerPort);
+            Connect();
+            client.MqttMsgPublishReceived += client_MqttMsgPublishReceived;
+            byte[] qosLevels = { MqttMsgBase.QOS_LEVEL_AT_LEAST_ONCE };
+            client.Subscribe(new string[] {subTopic}, qosLevels);
+        }
+        enf = GameObject.Find("Enf")
+                         .GetComponent("TextMesh") as TextMesh;
+        prob = GameObject.Find("Prob")
+                         .GetComponent("TextMesh") as TextMesh;
+        text = GameObject.Find("Text")
+                         .GetComponent("TextMesh") as TextMesh;
+        Ant1 = GameObject.Find("Ant1")
+                         .GetComponent("TextMesh") as TextMesh;
+        Ant2 = GameObject.Find("Ant2")
+                         .GetComponent("TextMesh") as TextMesh;
+    }
+    
+private void Connect()
+    {
+        Debug.Log("about to connect on '" + brokerHostname + "'");
+        client = new MqttClient(brokerHostname);
+        string clientId = System.Guid.NewGuid().ToString();
+        try
+        {
+            client.Connect(clientId);
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("Connection error: " + e);
+        }
+    }
+    
+void client_MqttMsgPublishReceived(object sender, MqttMsgPublishEventArgs e)
+    {
+        string json = System.Text.Encoding.UTF8.GetString(e.Message);
+        Debug.Log("Received message from " + e.Topic + " : " + json);
+
+        List<Info> info = JsonConvert.DeserializeObject<List<Info>>(json);
+
+
+        msg = "Pulso: "+info[0].mensage;
+        enferm = "Enfermedad: "+info[0].enfermedad;
+        proba = "Probabilidad: "+info[0].probabilidad;
+        anterior1 = "P:"+info[1].mensage+" E: "+info[1].enfermedad+" Pr: "+info[1].probabilidad;
+        anterior2 = "P:"+info[2].mensage+" E: "+info[2].enfermedad + " Pr: "+info[2].probabilidad;
+    }
+
+
+
+    // Update is called once per frame
+    void Update()
+    {
+        Debug.Log("update");
+
+        text.text = msg;
+        enf.text = enferm;
+        prob.text = proba;
+        Ant1.text = anterior1;
+        Ant2.text = anterior2;
+    }
+}
+
+public class Info
+{
+    public string enfermedad;
+    public string probabilidad;
+    public string mensage;
+}
+
+public static class JsonHelper
+{
+    public static T[] FromJson<T>(string json)
+    {
+        Wrapper<T> wrapper = JsonUtility.FromJson<Wrapper<T>>(json);
+        return wrapper.Items;
+    }
+
+    public static string ToJson<T>(T[] array)
+    {
+        Wrapper<T> wrapper = new Wrapper<T>();
+        wrapper.Items = array;
+        return JsonUtility.ToJson(wrapper);
+    }
+
+    public static string ToJson<T>(T[] array, bool prettyPrint)
+    {
+        Wrapper<T> wrapper = new Wrapper<T>();
+        wrapper.Items = array;
+        return JsonUtility.ToJson(wrapper, prettyPrint);
+    }
+
+    [Serializable]
+    private class Wrapper<T>
+    {
+        public T[] Items;
+    }
 }
 </code></pre>
 
