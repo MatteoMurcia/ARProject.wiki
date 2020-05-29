@@ -1,4 +1,4 @@
-# WorkShop 3
+# Capstone Project, Final Sprint
 
 Carol Moreno , Laura Parada, Laura Garcia, Matteo Murcia, Felipe Gutierrez
 ## Introducción
