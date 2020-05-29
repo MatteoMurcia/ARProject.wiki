@@ -18,7 +18,7 @@ Este diagrama describe el proceso de funcionamiento del proyecto. Inicialmente e
 
 ![](https://github.com/MatteoMurcia/ARProject/blob/master/diagrama%20de%20bloques%202.jpeg)
 
-Este diagrama se realizó para el módulo de AR , para esto se describió el proceso de funcionamiento del módulo desde el momento en el que se recibe el mensaje a través de un MQTT, como se maneja el MQTT a través de un client suscription el cual se programó utilizando el lenguaje C#, después de esto pasa a un script, en este script se toman los datos recibidos y se ubican en un texto 3D, después, el texto 3D es reflejado en el modelo 3D el cual se despliega sobre un target, después de relacionado lo anterior, se descarga vuforia y se corre el APK sobre el celular el cual utiliza su cámara y su pantalla para mostrar el modelo 3D sobre el target físico. Se puede observar ya en el celular 5 datos que cambian según el estado del paciente y según cada paciente, en este caso , estos son: Enfermedad, Probabilidad, pulso, y.
+Este diagrama se realizó para el módulo de AR , para esto se describió el proceso de funcionamiento del módulo desde el momento en el que se recibe el mensaje a través de un MQTT, como se maneja el MQTT a través de un client suscription el cual se programó utilizando el lenguaje C#, después de esto pasa a un script, en este script se toman los datos recibidos y se ubican en un texto 3D, después, el texto 3D es reflejado en el modelo 3D el cual se despliega sobre un target, después de relacionado lo anterior, se descarga vuforia y se corre el APK sobre el celular el cual utiliza su cámara y su pantalla para mostrar el modelo 3D sobre el target físico. Se puede observar ya en el celular 5 datos que cambian según el estado del paciente y según cada paciente, en este caso , estos son: Enfermedad, Probabilidad, pulso y dos datos historicos del paciente.
 
 ## Criterios de diseño
 
@@ -311,7 +311,7 @@ public static class JsonHelper
 }
 </code></pre>
 
-Cuando empieza la aplicación este se conecta al broker del MQTT utilizando la función connect(), luego se subscribe al tópico y se buscan los 3 TextMesh donde se mostrara la información entrante, en seguida,  utilizando la función client_MqttMsgPublishReceived leemos el mensaje recibido en la suscripcion del MQTT el cual esta en formato json, se lee el json utilizando JsonUtility y la clase Info, despues los 3 campos se guardan en 3 variables las cuales son utilizadas luego en la función update para cambiar la información en los 3 TextMesh.
+Cuando se ejecuta la aplicación, éste se conecta al broker del MQTT utilizando la función connect(), luego se subscribe al tópico y se buscan los 5 TextMesh donde se mostrará la información entrante, en seguida, utilizando la función client_MqttMsgPublishReceived leemos el mensaje recibido en la suscripción del MQTT, el cual está en formato json, se lee el json utilizando JsonUtility y la clase Info, despues los 5 campos se guardan en 5 variables (mensaje, enfermedad, probabilidad, valor histórico 1, valor histórico 2) las cuales son utilizadas en la función update para cambiar la información en los 5 TextMesh los cuales se despliegan en el modelo 3D. Para la lectura de los datos que vienen en un arreglo con formato .json se implementa la libreria llamada json.net en Unity3D y con ello se logra mostrar el dicho modelo 3D los datos de probabilidad, la enfermedad asociada a la probabilidad y dos valores históricos.
 
 ## Configuración experimental y resultados de validación
 
