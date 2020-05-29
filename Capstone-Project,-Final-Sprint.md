@@ -338,5 +338,6 @@ _**Ilustracion 4,** Representación de datos actualizados en el modelo AR_
 _**Ilustracion 5,** Demostración de dimensiones 3D_
 
 Se realiza el mismo procedimiento seguido para el target del paciente número 1. Se requiere de un fondo color negro (Ilustración 6) y se actualizan los datos del paciente número 2.
-![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-03-06%20at%2011.23.58%20AM.jpeg)
+![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-05-28%20at%207.44.19%20PM.jpeg)
+![](https://raw.githubusercontent.com/LauraGarcia7/Imagenes-Software/master/WhatsApp%20Image%202020-05-28%20at%207.44.19%20PM(1).jpeg)
 _**Ilustracion 6,** Representación de proyección de datos iniciales en el modelo AR para el paciente número 2_
